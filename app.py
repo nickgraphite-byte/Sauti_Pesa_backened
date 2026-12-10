@@ -45,7 +45,7 @@ def get_daraja_config():
     base_url = (
         "https://api.safaricom.co.ke"
         if env == "production"
-        else "https://sandbox.safaricom.co.ke"
+        else "https://production.safaricom.co.ke"
     )
     return {
         "env": env,
