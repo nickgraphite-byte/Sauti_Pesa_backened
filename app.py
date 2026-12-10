@@ -102,7 +102,8 @@ def stk_push():
     try:
         amount = int(round(float(body.get("amount", 0))))
     except (TypeError, ValueError):
-        amount = 0
+        amount = 0    recipient_raw = str(body.get("recipient") or body.get("till") or body.get("tillNumber") or body.get("accountReference") or "")
+    recipient = re.sub(r"\D", "", recipient_raw)
 
     if not phone_254 or amount < 1 or amount > 500000:
         return jsonify({
@@ -110,7 +111,9 @@ def stk_push():
             "error": "Valid Kenyan phone number (254...) and amount (1 - 500,000 KES) are required.",
         }), 400
 
-    cfg = get_daraja_config()
+    cfg = get_daraja_config()   
+    party_b = recipient if recipient else cfg["shortcode"]
+    txn_type = "CustomerBuyGoodsOnline" if recipient and recipient != cfg["shortcode"] else cfg["transaction_type"]
     missing = [
         k for k in ("consumer_key", "consumer_secret", "shortcode", "passkey")
         if not cfg[k]
@@ -134,12 +137,10 @@ def stk_push():
             "BusinessShortCode": cfg["shortcode"],
             "Password": password,
             "Timestamp": timestamp,
-            "TransactionType": cfg["transaction_type"],
+            "TransactionType": txn_type,
             "Amount": amount,
             "PartyA": phone_254,
-            "PartyB": cfg["shortcode"],
-            "PhoneNumber": phone_254,
-            "CallBackURL": cfg["callback_url"],
+           "PartyB":party_b,            "CallBackURL": cfg["callback_url"],
             "AccountReference": str(body.get("accountReference") or "SautiPesa")[:12],
             "TransactionDesc": str(body.get("description") or "Sauti Pesa Payment")[:13],
         }
