@@ -99,12 +99,11 @@ def stk_push():
 
     raw_phone = body.get("phone") or body.get("phoneNumber") or ""
     phone_254 = normalize_kenyan_phone_254(raw_phone)
-          try:
+    try:
         amount = int(float(body.get("amount") or 0))
     except (TypeError, ValueError):
         amount = 0
-    recipient_raw = str(body.get("recipient") or body.get("till") or body.get("tillNumber") or body.get("accountReference") or "")
-    recipient = re.sub(r"\D", "", recipient_raw) = str(body.get("recipient") or body.get("till") or body.get("tillNumber") or body.get("accountReference") or "")
+        recipient_raw = str(body.get("recipient") or body.get("till") or body.get("tillNumber") or body.get("accountReference") or "")
     recipient = re.sub(r"\D", "", recipient_raw)
 
     if not phone_254 or amount < 1 or amount > 500000:
