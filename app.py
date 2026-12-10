@@ -41,7 +41,7 @@ def daraja_eat_timestamp():
 
 
 def get_daraja_config():
-    env = get_env("DARAJA_ENV", "MPESA_ENV", default="sandbox").lower()
+    env = get_env("DARAJA_ENV", "MPESA_ENV", default="production").lower()
     base_url = (
         "https://api.safaricom.co.ke"
         if env == "production"
